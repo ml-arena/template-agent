@@ -1,0 +1,21 @@
+name: Submit to ML-Arena
+
+on:
+  push:
+    tags: ["submission-*"]   # git tag submission-1 && git push --tags
+  workflow_dispatch:
+
+permissions:
+  id-token: write   # the job proves its identity to ML-Arena: no secret to store
+  contents: read
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ml-arena/mlarena-action@v1
+        with:
+          command: submit
+          challenge: your-challenge-slug   # ml-arena.com/challenges/<slug>
+          files: agent.py
