@@ -46,8 +46,8 @@ file in the job and submit it. It is stored under the name the challenge expects
 
 ```yaml
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt && python predict.py   # writes submission.csv
