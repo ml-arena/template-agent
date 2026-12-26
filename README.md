@@ -25,15 +25,18 @@ submission; a failed deploy fails the job with the platform's message.
 `agent.py` is a random agent for a Gymnasium challenge. Each challenge page shows
 its own agent template: copy it here if the methods differ.
 
-- More files (weights, helpers): `files: agent.py model.pt`. Uploads are flat: no
-  sub-folders.
+- More files (weights, helpers): `files: agent.py model.pt`, each stored under its
+  base name.
+- An agent with packages: put it in a folder of its own, `my_bot/agent.py` and
+  `my_bot/my_agent/policy.py`, and in the workflow write `directory: my_bot` in
+  place of `files`.
 - A `requirements.txt` is not installed: the agent runs without network on one of
   the challenge's runtime images. Pick the one that has your packages with
   `runtime: torch` (the challenge page lists them).
 
 ## Quotas, and why tags
 
-Every deploy counts against your deploys per day and against the challenge's limit
+Every deploy counts against the challenge's daily deploys and against its limit
 of active submissions. A tag makes a submission a decision: ordinary pushes cost
 nothing. Running the same commit twice does not submit twice, the second run
 reports the existing submission. To submit without a tag, run the workflow from
@@ -51,7 +54,7 @@ file in the job and submit it. It is stored under the name the challenge expects
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt && python predict.py   # writes submission.csv
-      - uses: ml-arena/mlarena-action@v1
+      - uses: ml-arena/mlarena-action@v2
         with:
           command: submit
           challenge: your-challenge-slug

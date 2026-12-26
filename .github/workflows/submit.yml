@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: ml-arena/mlarena-action@v1
+      - uses: ml-arena/mlarena-action@v2
         with:
           command: submit
           challenge: your-challenge-slug   # ml-arena.com/challenges/<slug>
